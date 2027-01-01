@@ -20,7 +20,7 @@
   var CHAPTERS = [
     { id: "types",   level: 1, group: "와인 이해하기",   file: "types.html",   title: "와인의 종류",        desc: "레드·화이트·로제·스파클링·디저트, 그리고 오렌지 와인과 내추럴 와인까지", img: "images/type-red.jpg",       min: 13 },
     { id: "grapes",  level: 1, group: "와인 이해하기",   file: "grapes.html",  title: "대표 품종 8가지",     desc: "카베르네 소비뇽부터 리슬링까지, 품종별 맛의 구조와 대표 산지", img: "images/header-grapes.jpg", min: 12 },
-    { id: "regions", level: 1, group: "와인 이해하기",   file: "regions.html", title: "세계의 와인 산지",    desc: "구대륙과 신대륙, 보르도·부르고뉴·토스카나 등 주요 산지의 스타일", img: "images/region-tuscany.jpg", min: 12 },
+    { id: "regions", level: 1, group: "와인 이해하기",   file: "regions.html", title: "세계의 와인 산지",    desc: "구대륙과 신대륙, 나라별 지도로 익히는 주요 산지의 위치와 스타일", img: "images/region-tuscany.jpg", min: 18 },
     { id: "tasting", level: 1, group: "맛보고 표현하기", file: "tasting.html", title: "테이스팅의 기본",     desc: "보고, 돌리고, 맡고, 맛보는 4단계와 향의 세 갈래, 블라인드 테이스팅", img: "images/tasting-smell.jpg",  min: 10 },
     { id: "words",   level: 1, group: "맛보고 표현하기", file: "words.html",   title: "와인 용어 사전",      desc: "바디, 타닌, 피니시… 맛·양조·라벨·서비스 용어를 검색하는 단어장", img: "images/header-words.jpg",   min: 6 },
     { id: "label",   level: 1, group: "고르고 즐기기",   file: "label.html",   title: "라벨 읽는 법",        desc: "구대륙과 신대륙 라벨의 차이, 나라별 라벨 용어와 스파클링 당도 표기", img: "images/label-closeup.jpg",  min: 8 },

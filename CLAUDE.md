@@ -16,6 +16,12 @@ A Korean wine-learning site that grows level by level: 기초, 중급, 심화. I
   - `js/glossary-data.js` holds `WINE_TERMS`. The optional `lv: 2|3` shows a level badge.
   - `js/quiz-data.js` holds `WINE_QUIZ`, with `ch` set to a chapter id. The quiz filters group by level automatically.
 - Images live in `images/`: at most 1600px, free-license sources. Add every new photo to `credits.json` and regenerate `credits.html`.
+- Region maps (used in regions.html, reusable in any chapter):
+  - Put `<div data-map="<id>">` in the page and load `js/maps-data.js` and then `js/maps.js`.
+  - `js/maps-data.js` holds the data: bounds, spots with lat/lon and label side, cities, notes. It has to stay pure JSON after `=`.
+  - Base SVGs live in `images/maps/`. They are built by `python3 tools/make_maps.py <geojson dir> [ids]` from Natural Earth data (public domain, download URLs are in the script header).
+  - Rebuild a map's SVG when you change its bounds, focus or rivers.
+  - Moving or renaming spots needs no rebuild.
 
 ## Adding a chapter
 1. Copy an existing chapter HTML and set `data-page` to the new id.
