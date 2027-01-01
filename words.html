@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>와인 용어 사전 · 와인, 처음이라도</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="words">
+<div id="site-header"></div>
+
+<main>
+  <section class="chapter-hero" style="height:44vh;min-height:340px">
+    <img src="images/header-words.jpg" alt="어두운 배경 위 레드 와인 잔과 포도송이" style="object-position:center 35%">
+    <div class="wrap">
+      <span class="eyebrow">5단원 · 약 6분 · 모임 중에도 바로 검색</span>
+      <h1>와인 용어 사전</h1>
+      <p class="lead">"타닌이 실키하네요", "아직 닫혀 있어요"… 무슨 말인지 몰라도 괜찮아요. 여기서 찾아보세요.</p>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label class="sr-only" for="q">용어 검색</label>
+        <input id="q" type="search" placeholder="궁금한 단어를 입력하세요 (예: 타닌, 바디, 콜키지)" autocomplete="off">
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="분류"></div>
+      <p class="result-count" id="count" aria-live="polite"></p>
+      <div class="terms" id="terms"></div>
+
+      <div class="read" style="padding:0;margin-top:48px">
+        <div class="callout say">
+          <h4>못 찾은 단어가 있다면?</h4>
+          <p>모임에서 솔직하게 물어보세요. "방금 말씀하신 ○○가 무슨 뜻이에요?" 와인 좋아하는 사람들은 설명하는 걸 정말 좋아해요. 모르는 걸 묻는 사람이 오히려 대화를 살려요.</p>
+        </div>
+        <p class="center muted small">익숙해졌다면 <a href="helper.html">맛 표현 도우미</a>로 직접 말해보는 연습도 해보세요.</p>
+        <div id="chapter-end"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="js/site.js"></script>
+<script src="js/glossary-data.js"></script>
+<script src="js/glossary.js"></script>
+</body>
+</html>
