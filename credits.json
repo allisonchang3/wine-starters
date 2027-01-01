@@ -466,5 +466,32 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:New_Zealand_-_Vineyards_-_8969.jpg",
   "provider": "Wikimedia Commons"
+ },
+ "orange-glass": {
+  "title": "Orange wine 1.jpg",
+  "creator": "Weingut Drei Herren",
+  "license": "CC0",
+  "license_version": null,
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Orange_wine_1.jpg",
+  "provider": "Wikimedia Commons"
+ },
+ "qvevri": {
+  "title": "Georgian Kvevri.jpg",
+  "creator": "Levan Totosashvili",
+  "license": "CC BY-SA 2.0",
+  "license_version": null,
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Georgian_Kvevri.jpg",
+  "provider": "Wikimedia Commons"
+ },
+ "natural-bottles": {
+  "title": "Assorted wine bottles on black table",
+  "creator": "Andreas Conrad FrontRowSociety",
+  "license": "Unsplash License",
+  "license_version": null,
+  "license_url": "https://unsplash.com/license",
+  "source": "https://unsplash.com/photos/assorted-wine-bottles-on-black-table-fEpgaP1Ys4w",
+  "provider": "Unsplash"
  }
 }
