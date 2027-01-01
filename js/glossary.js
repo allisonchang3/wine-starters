@@ -37,6 +37,13 @@
     render();
   });
 
+  // 중급·심화 용어에는 레벨 표시 (데이터에 lv: 2 또는 3)
+  function lvBadge(t) {
+    if (!t.lv || t.lv < 2) return "";
+    var L = (window.WINE_LEVELS || []).filter(function (x) { return x.id === t.lv; })[0];
+    return L ? '<span class="lv-badge lv' + L.id + '">' + L.name + "</span>" : "";
+  }
+
   function render() {
     var raw = input.value.trim();
     var q = norm(raw);
@@ -55,12 +62,12 @@
     }
     count.textContent = raw ? "'" + raw + "' 검색 결과 " + shown.length + "개" : "용어 " + shown.length + "개";
     if (!shown.length) {
-      list.innerHTML = '<div class="empty" style="grid-column:1/-1">찾는 단어가 없어요. 다른 말로 검색해 보거나, 아래 팁처럼 모임에서 물어보세요.</div>';
+      list.innerHTML = '<div class="empty" style="grid-column:1/-1">찾는 단어가 없어요. 다른 말로 검색해 보거나, 아래 팁을 참고하세요.</div>';
       return;
     }
     list.innerHTML = shown.map(function (t) {
       return '<article class="term">' +
-        '<div class="t-head"><h3>' + highlight(t.t, raw) + '</h3><span class="orig">' + esc(t.o) + '</span><span class="cat">' + esc(CATS[t.cat]) + "</span></div>" +
+        '<div class="t-head"><h3>' + highlight(t.t, raw) + '</h3><span class="orig">' + esc(t.o) + '</span><span class="cat">' + esc(CATS[t.cat]) + "</span>" + lvBadge(t) + "</div>" +
         "<p>" + highlight(t.d, raw) + "</p>" +
         '<div class="ex">💬 ' + esc(t.ex) + "</div></article>";
     }).join("");

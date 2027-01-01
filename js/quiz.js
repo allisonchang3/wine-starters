@@ -21,14 +21,29 @@
     return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
   }
   function chTitle(id) {
-    for (var i = 0; i < CH.length; i++) if (CH[i].id === id) return (i + 1) + "단원 · " + CH[i].title;
+    for (var i = 0; i < CH.length; i++) if (CH[i].id === id) return CH[i].code + " · " + CH[i].title;
     return "";
   }
 
-  var opts = [["all", "전체 (" + ALL.length + "문제)"]].concat(CH.map(function (c, i) { return [c.id, (i + 1) + ". " + c.title]; }));
-  filters.innerHTML = opts.map(function (o) {
-    return '<button type="button" data-ch="' + o[0] + '" aria-pressed="false">' + o[1] + "</button>";
-  }).join("");
+  // 범위: 전체 / 레벨 전체 / 단원별 (레벨마다 한 줄씩)
+  var LV = window.WINE_LEVELS || [];
+  function chLevel(id) { for (var i = 0; i < CH.length; i++) if (CH[i].id === id) return CH[i].level; return 0; }
+  function inScope(q, scope) {
+    if (scope === "all") return true;
+    if (scope.indexOf("lv") === 0) return chLevel(q.ch) === +scope.slice(2);
+    return q.ch === scope;
+  }
+  function btn(id, label) { return '<button type="button" data-ch="' + id + '" aria-pressed="false">' + label + "</button>"; }
+  var html = '<div class="filter-row">' + btn("all", "전체 (" + ALL.length + "문제)") + "</div>";
+  LV.forEach(function (lv) {
+    var chs = CH.filter(function (c) { return c.level === lv.id && ALL.some(function (q) { return q.ch === c.id; }); });
+    if (!chs.length) return;
+    var n = ALL.filter(function (q) { return inScope(q, "lv" + lv.id); }).length;
+    html += '<div class="filter-row"><span class="lv-badge lv' + lv.id + '">' + lv.name + "</span>" +
+      btn("lv" + lv.id, lv.name + " 전체 (" + n + ")") +
+      chs.map(function (c) { return btn(c.id, String(c.no).padStart(2, "0") + " " + c.title); }).join("") + "</div>";
+  });
+  filters.innerHTML = html;
   filters.addEventListener("click", function (e) {
     var b = e.target.closest("button");
     if (b) start(b.getAttribute("data-ch"));
@@ -41,7 +56,7 @@
       b.classList.toggle("on", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
-    var pool = questions || ALL.filter(function (q) { return ch === "all" || q.ch === ch; });
+    var pool = questions || ALL.filter(function (q) { return inScope(q, ch); });
     // 보기 순서도 섞기
     list = shuffle(pool).map(function (q) {
       var order = shuffle([0, 1, 2, 3].slice(0, q.c.length));
@@ -91,10 +106,10 @@
   function result() {
     var total = list.length;
     var ratio = score / total;
-    var msg = ratio === 1 ? "완벽해요! 모임에서 설명해 주는 쪽이 되실 것 같아요."
-      : ratio >= 0.75 ? "훌륭해요! 이 정도면 대화에 자신 있게 낄 수 있어요."
-      : ratio >= 0.5 ? "좋아요! 틀린 문제의 해설만 한 번 더 읽어보세요."
-      : "괜찮아요. 처음엔 다들 그래요. 단원을 한 번 더 훑어보면 금방 올라가요.";
+    var msg = ratio === 1 ? "완벽해요! 이 범위는 확실히 내 것이 됐어요. 다음 단원으로 넘어가도 좋아요."
+      : ratio >= 0.75 ? "훌륭해요! 틀린 문제의 해설만 확인하면 충분해요."
+      : ratio >= 0.5 ? "좋아요! 틀린 문제의 해설을 읽고 한 번 더 풀어보세요."
+      : "괜찮아요. 단원을 한 번 더 훑어본 뒤 다시 풀면 훨씬 잘 기억나요.";
     var review = wrong.length ? '<div class="review-list"><h3 style="font-size:1.1rem">다시 볼 문제</h3>' + wrong.map(function (q) {
       return "<div><b>" + esc(q.q) + "</b>정답: " + esc(q.c[q.a]) + " · " + esc(q.e) + "</div>";
     }).join("") + "</div>" : "";
@@ -120,7 +135,7 @@
   var initial = "all";
   try {
     var p = new URLSearchParams(location.search).get("ch");
-    if (p && CH.some(function (c) { return c.id === p; })) initial = p;
+    if (p && (CH.some(function (c) { return c.id === p; }) || /^lv\d$/.test(p))) initial = p;
   } catch (e) { /* 무시 */ }
   start(initial);
 })();

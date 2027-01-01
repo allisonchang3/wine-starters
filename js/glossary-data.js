@@ -1,5 +1,6 @@
 /* 와인 용어 사전 데이터
-   cat: taste(맛·느낌) / make(만들기·숙성) / label(라벨·등급) / serve(서비스·도구) / talk(모임 표현) */
+   cat: taste(맛·느낌) / make(만들기·숙성) / label(라벨·등급) / serve(서비스·도구) / talk(대화 표현)
+   lv: 생략하면 기초. 중급 용어는 lv: 2, 심화 용어는 lv: 3 을 붙이면 카드에 레벨이 표시돼요. */
 window.WINE_TERMS = [
   // ---------- 맛·느낌 ----------
   { t: "바디", o: "Body", cat: "taste", alias: "무게감 풀바디 라이트바디 미디엄바디",
@@ -184,5 +185,5 @@ window.WINE_TERMS = [
 ];
 
 window.WINE_TERM_CATS = {
-  all: "전체", taste: "맛·느낌", make: "만들기·숙성", label: "라벨·등급", serve: "서비스·도구", talk: "모임 표현"
+  all: "전체", taste: "맛·느낌", make: "만들기·숙성", label: "라벨·등급", serve: "서비스·도구", talk: "대화 표현"
 };
